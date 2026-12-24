@@ -1,0 +1,270 @@
+/* Your classes start with splitt: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(splitt);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(splitt);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* Every server has a colour; the main server that of the theme. */
+.splitt-page,
+.splitt-look {
+    --splitt-0: var(--primary);
+    --splitt-1: oklch(from var(--primary) clamp(0.6, l + 0.08, 0.74) clamp(0.11, c, 0.17) calc(h + 70));
+    --splitt-2: oklch(from var(--primary) clamp(0.6, l + 0.08, 0.74) clamp(0.11, c, 0.17) calc(h + 140));
+    --splitt-3: oklch(from var(--primary) clamp(0.6, l + 0.08, 0.74) clamp(0.11, c, 0.17) calc(h + 300));
+    --splitt-4: oklch(from var(--primary) clamp(0.6, l + 0.08, 0.74) clamp(0.11, c, 0.17) calc(h + 200));
+    --splitt-5: oklch(from var(--primary) clamp(0.6, l + 0.08, 0.74) clamp(0.11, c, 0.17) calc(h + 255));
+    font-variant-numeric: tabular-nums;
+}
+.splitt-bar {
+    display: flex;
+    gap: 3px;
+    height: 14px;
+}
+.splitt-piece {
+    flex: 1 1 0;
+    min-width: 6px;
+    border-radius: 5px;
+    background: var(--splitt-colour);
+    transition: flex-grow 180ms ease-out;
+}
+/* No limit: the rest has no end, so its piece is only an outline. */
+.splitt-piece-open {
+    background: none;
+    border: 1px dashed var(--muted-foreground);
+}
+.splitt-mark {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 4px;
+    background: var(--splitt-colour);
+}
+.splitt-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--muted-foreground);
+}
+.splitt-dot-good {
+    background: var(--success);
+}
+.splitt-dot-busy {
+    background: var(--warning);
+}
+.splitt-dot-bad {
+    background: var(--destructive);
+}
+
+/* The slider: a flat track, filled up to a round knob. The place to grab it is 40 px high. */
+.splitt-slider {
+    --splitt-track: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: pan-y;
+}
+.splitt-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    /* One flat colour as wide as the value, on the track. */
+    background: linear-gradient(var(--splitt-colour, var(--primary)) 0 0) var(--splitt-side, left) / var(--splitt-fill, 0%) 100% no-repeat, var(--splitt-track);
+}
+.splitt-page[dir='rtl'] .splitt-slider,
+.splitt-look[dir='rtl'] .splitt-slider {
+    --splitt-side: right;
+}
+.splitt-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--splitt-track);
+}
+.splitt-slider::-moz-range-progress {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--splitt-colour, var(--primary));
+}
+.splitt-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+    border: 3px solid var(--card);
+    border-radius: 10px;
+    background: var(--splitt-colour, var(--primary));
+    transition: transform 140ms ease-out;
+}
+.splitt-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--card);
+    border-radius: 10px;
+    background: var(--splitt-colour, var(--primary));
+    transition: transform 140ms ease-out;
+}
+.splitt-slider:active::-webkit-slider-thumb {
+    transform: scale(1.15);
+}
+.splitt-slider:active::-moz-range-thumb {
+    transform: scale(1.15);
+}
+.splitt-slider:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -4px;
+    border-radius: 8px;
+}
+.splitt-slider:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.splitt-server + .splitt-server {
+    border-top: 1px solid var(--border);
+}
+/* Some themes write titles, labels and buttons in capitals. Not here. */
+.splitt-page :is(h1, h2, h3, h4, p, span, div, label, legend, th, button, a),
+.splitt-look :is(h1, h2, h3, h4, p, span, div, label, legend, th, button, a),
+.splitt-title,
+.splitt-button {
+    text-transform: none;
+    letter-spacing: normal;
+}
+.splitt-rise {
+    animation: splitt-rise 180ms ease-out;
+}
+/* Unsaved shares: the way to save them stays in sight. */
+.splitt-unsaved {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    /* Nothing looks out below it while the page moves behind. */
+    margin-bottom: 12px;
+    box-shadow: 0 13px 0 var(--background), 0 -8px 16px rgb(0 0 0 / 0.12);
+}
+/* Whatever gets the focus moves up until it stands above the bar. */
+.splitt-page:has(.splitt-unsaved) :is(input, button, a) {
+    scroll-margin-bottom: 180px;
+}
+@keyframes splitt-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .splitt-rise {
+        animation: none;
+    }
+    .splitt-piece,
+    .splitt-slider::-webkit-slider-thumb {
+        transition: none;
+    }
+}
+.splitt-link {
+    display: inline-block;
+    padding-block: 9px;
+    margin-block: -5px;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 140ms ease-out;
+}
+.splitt-link:hover {
+    text-decoration-color: currentcolor;
+}
+.splitt-tab {
+    min-height: 40px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, border-color 140ms ease-out;
+}
+.splitt-tab:hover {
+    color: var(--foreground);
+}
+.splitt-tab[aria-selected='true'] {
+    border-color: var(--primary);
+    color: var(--foreground);
+}
+/* Chosen: the edge in the accent colour. */
+.splitt-choice {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 140ms ease-out;
+}
+.splitt-choice[data-picked] {
+    border-color: var(--primary);
+}
+.splitt-choice:focus-within {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.splitt-eggs th {
+    padding: 6px 8px 6px 0;
+    font-weight: 500;
+    text-align: start;
+}
+.splitt-eggs td {
+    padding: 6px 8px 6px 0;
+}
+.splitt-eggs .splitt-number {
+    width: 100%;
+    max-width: 130px;
+}
+@media (max-width: 639px) {
+    /* Each egg becomes a small block: name first, the three sizes below. */
+    .splitt-eggs tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding-block: 8px;
+        border-bottom: 1px solid var(--border);
+    }
+    .splitt-eggs .splitt-egg-name,
+    .splitt-eggs .splitt-egg-allowed {
+        grid-column: 1 / -1;
+    }
+}
+/* The panel's own quiet colour is too faint on a card in its stock theme. The prefix is ours alone. */
+.splitt\:text-muted-foreground {
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
+}
+.splitt-page button:not([role='tab'], [role='checkbox'], [role='switch']),
+.splitt-button,
+.splitt-look button:not([role='checkbox'], [role='switch']) {
+    min-height: 40px;
+    min-width: 40px;
+}
+/* The panel's dialogs and notes only know left to right. */
+.splitt-look[dir='rtl'],
+.splitt-restart[dir='rtl'],
+.splitt-ask[dir='rtl'],
+.splitt-title[dir='rtl'] {
+    text-align: right;
+}
+.splitt-title {
+    display: block;
+}
+.splitt-page[dir='rtl'] [role='alert'] > svg,
+.splitt-look[dir='rtl'] [role='alert'] > svg {
+    margin-right: 0;
+    margin-left: 12px;
+}
+
+.splitt-wrong {
+    color: color-mix(in oklab, var(--destructive) 55%, var(--foreground));
+}
+.splitt-hint:empty {
+    display: none;
+}
+.splitt-plan tr[data-differs] .splitt-after {
+    font-weight: 600;
+}

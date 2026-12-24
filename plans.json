@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "games": "all",
+  "closing": "parts",
+  "limits": {
+    "parts": { "type": "number", "min": 0, "max": 50, "default": 50, "unit": "", "none": 50 }
+  }
+}

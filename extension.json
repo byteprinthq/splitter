@@ -1,0 +1,57 @@
+{
+  "id": "splitter",
+  "name": "Splitter",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "People make smaller servers out of one server and share its memory, processor and disk among them, never more than it was given.",
+  "provider": "Splitter\\SplitterProvider",
+  "autoload": {
+    "Splitter\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.3",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "splitt",
+    "screens": [
+      {
+        "id": "main",
+        "area": "server",
+        "path": "splitter",
+        "when": {
+          "runtime": true
+        },
+        "permission": [
+          "ext.splitter.view"
+        ],
+        "nav": {
+          "label": "Splitter",
+          "icon": "split",
+          "order": 55
+        }
+      },
+      {
+        "id": "admin",
+        "area": "admin",
+        "path": "splitter",
+        "nav": {
+          "label": "Splitter",
+          "icon": "split",
+          "order": 55
+        }
+      }
+    ]
+  },
+  "keywords": [
+    "split",
+    "resources",
+    "memory",
+    "shares"
+  ]
+}
