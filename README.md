@@ -2,6 +2,8 @@
 
 Somebody with one server of 8 GB makes two or more smaller ones out of it, without asking you.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![A server split into three: bars for memory, processor and disk and a table of the parts](art/page.webp)
 
 ## What you get
@@ -189,11 +191,14 @@ tables (`splitter_…`) stay, without secrets in them. Switch it on again before
 Tests: `php tests/shares.php` checks the arithmetic with made-up servers and needs nothing. `tests/panel.php` runs inside a test panel with a real node: rights, refusals, requests at the same moment, a node that
 fails half-way, billing requests, and then hundreds of steps by chance with a check of every sum after each. Its first lines say how. Not on a panel people use.
 
-By Zrzur.
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
