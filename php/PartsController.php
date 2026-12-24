@@ -221,7 +221,7 @@ final class PartsController
     private function changes(Request $request, Server $server, string $right): User
     {
         $user = $this->may($request, $server, $right);
-        abort_unless(Rules::trusts($user, $server), 403, (string) trans('ext-splitter::ui.no.subusers'));
+        abort_unless(Rules::trusts($user, $server), 403, (string) trans('ext-splitter::ui.no.subusers', [], request()->user()?->language));
 
         return $user;
     }

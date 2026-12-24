@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Refusals from the server are in the language of the person, not always in English
+
 ## 1.0.0
 
 - A disk is not made smaller than its files, also when the files arrived in the last 20 seconds
