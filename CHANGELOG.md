@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- Each tab has its own address: the browser's back button goes one tab back, and a reload stays where one was.
+- Every page of the panel starts faster: the addresses of Splitter are only read when somebody asks for them
+- Removed and installed again, Splitter gets all of its tables with their indexes: one step was left marked as done
+
 ## 1.0.1
 
 - Refusals from the server are in the language of the person, not always in English

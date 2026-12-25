@@ -1,20 +1,15 @@
 import { PageContentBlock, PageHeading, Spinner } from '@pterodactyl/sdk';
-import { useState } from 'react';
 import { useWords } from '../words';
 import Families from './Families';
 import RulesForm from './RulesForm';
+import { useAddress } from '../step';
 
 const tabs = ['families', 'rules'] as const;
 
 export default function Main() {
     const { t, silent, dir } = useWords();
-    const [tab, setTab] = useState<(typeof tabs)[number]>('families');
-    const [dirty, setDirty] = useState(false);
-    const go = (next: (typeof tabs)[number]) => {
-        if (next === tab || (dirty && !confirm(t('leave_rules')))) return;
-        setDirty(false);
-        setTab(next);
-    };
+    const [asked, go] = useAddress('tab');
+    const tab = tabs.find((one) => one === asked) ?? 'families';
 
     if (silent) return <PageContentBlock title=''><Spinner size='large' centered /></PageContentBlock>;
 
@@ -38,7 +33,7 @@ export default function Main() {
                             onKeyDown={(event) => {
                                 if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
                                 const next = tabs[1 - n]!;
-                                go(next);
+                                go(next, true);
                                 document.getElementById(`splitt-tab-${next}`)?.focus();
                             }}
                         >
@@ -47,7 +42,7 @@ export default function Main() {
                     ))}
                 </div>
                 <div role='tabpanel' id='splitt-panel' aria-labelledby={`splitt-tab-${tab}`} key={tab} className='splitt-rise'>
-                    {tab === 'families' ? <Families /> : <RulesForm onDirty={setDirty} />}
+                    {tab === 'families' ? <Families /> : <RulesForm />}
                 </div>
             </div>
         </PageContentBlock>

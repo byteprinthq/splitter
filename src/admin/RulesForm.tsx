@@ -4,13 +4,14 @@ import { base, useRules, useServers, type EggRow, type Rules, type RulesPage } f
 import { sizes, why } from '../api';
 import { Pending, Row } from '../parts';
 import { useWords } from '../words';
+import { sure } from '../step';
 
-export default function RulesForm({ onDirty }: { onDirty: (dirty: boolean) => void }) {
+export default function RulesForm() {
     const { data, error, refetch } = useRules();
-    return data ? <Form key={JSON.stringify(data.rules)} page={data} onDirty={onDirty} /> : <Pending error={error} again={() => void refetch()} />;
+    return data ? <Form key={JSON.stringify(data.rules)} page={data} /> : <Pending error={error} again={() => void refetch()} />;
 }
 
-function Form({ page, onDirty }: { page: RulesPage; onDirty: (dirty: boolean) => void }) {
+function Form({ page }: { page: RulesPage }) {
     const { t } = useWords();
     const [rules, setRules] = useState(page.rules);
     const [eggs, setEggs] = useState(page.eggs);
@@ -21,15 +22,13 @@ function Form({ page, onDirty }: { page: RulesPage; onDirty: (dirty: boolean) =>
     const dirty = JSON.stringify([rules, eggs]) !== JSON.stringify([page.rules, page.eggs]);
     const known = [...names, ...found.filter((one) => !names.some(({ id }) => id === one.id))];
 
-    useNavigationBlocker(dirty && !busy, { message: t('leave_rules') });
+    useNavigationBlocker(dirty && !busy, { confirm: sure(t('leave_rules')) });
 
     const set = (next: Partial<Rules>) => {
         setRules((before) => ({ ...before, ...next }));
-        onDirty(true);
     };
     const setEgg = (id: number, next: Partial<EggRow>) => {
         setEggs((before) => before.map((one) => (one.id === id ? { ...one, ...next } : one)));
-        onDirty(true);
     };
     const save = async () => {
         setBusy(true);
@@ -38,7 +37,6 @@ function Form({ page, onDirty }: { page: RulesPage; onDirty: (dirty: boolean) =>
             setRules(data.rules);
             setEggs(data.eggs);
             queryClient.setQueryData(['splitter', 'rules'], data);
-            onDirty(false);
             toast.success(t('rules_saved'));
         } catch (error) {
             toast.error(why(error));
@@ -164,7 +162,6 @@ function Form({ page, onDirty }: { page: RulesPage; onDirty: (dirty: boolean) =>
                             onClick={() => {
                                 setRules(page.rules);
                                 setEggs(page.eggs);
-                                onDirty(false);
                             }}
                         >
                             {t('undo')}

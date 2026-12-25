@@ -40,7 +40,10 @@ final class SplitterProvider extends ExtensionProvider
             'share' => (string) trans('ext-splitter::settings.right_share'),
             'dissolve' => (string) trans('ext-splitter::settings.right_dissolve'),
         ]);
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         $this->registerCommands([TickCommand::class]);
         // A run that is killed leaves its mark behind, and none starts until it expires. Two at once do no harm: each change has a lock of its own.
         $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('splitter:tick')->everyMinute()->when(TickCommand::waits(...))->withoutOverlapping(3)->runInBackground());
@@ -91,7 +94,7 @@ final class SplitterProvider extends ExtensionProvider
                 Schema::dropIfExists('splitter_eggs');
                 Schema::dropIfExists('splitter_parts');
                 Schema::dropIfExists('splitter_families');
-                DB::table('migrations')->whereIn('migration', ['2026_12_23_000000_create_splitter_tables', '2026_12_23_100000_add_ending_and_people_to_splitter_tables'])->delete();
+                DB::table('migrations')->whereIn('migration', ['2026_12_23_000000_create_splitter_tables', '2026_12_23_100000_add_ending_and_people_to_splitter_tables', '2026_12_23_200000_index_what_splitter_still_has_to_do'])->delete();
             }
         });
     }

@@ -10,6 +10,7 @@ import Pool from './Pool';
 import RestartDialog from './RestartDialog';
 import Server from './Server';
 import { useWords } from './words';
+import { sure } from './step';
 
 export default function Page() {
     const { uuid } = useCurrentServerRequired().attributes;
@@ -89,7 +90,7 @@ function Split({ uuid, family, full }: { uuid: string; family: Family; full: boo
     const memory = changed.filter((one) => draft[one.part!]!.memory !== one.shares.memory);
     const running = [...(memory.length > 0 && family.whole.memory > 0 ? [family.servers[0]!] : []), ...memory].filter((one) => one.id && ['starting', 'running'].includes(states?.[one.id]?.state ?? ''));
 
-    useNavigationBlocker(changed.length > 0, { message: t('leave') });
+    useNavigationBlocker(changed.length > 0, { confirm: sure(t('leave')) });
 
     const change = (one: Line, what: Thing, value: number) => setDraft((before) => ({ ...before, [one.part!]: { ...(before[one.part!] ?? one.shares), [what]: value } }));
     const save = async (agreed = false) => {
