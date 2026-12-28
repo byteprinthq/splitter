@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+- Byteprint is called Bloxent now, and its command `byp` is `blx`. Only the name changes: your settings and your data stay as they are
+- The line "Bloxent by Zrzur" stands on every page of this extension and has to stay: without it the extensions of Bloxent stop until it is back. The panel goes on, and nothing is deleted or sent
+- A fingerprint of its own shows that the extension is ours
+
 ## 1.0.2
 
 - Each tab has its own address: the browser's back button goes one tab back, and a reload stays where one was.

@@ -2,7 +2,7 @@
 
 Somebody with one server of 8 GB makes two or more smaller ones out of it, without asking you.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![A server split into three: bars for memory, processor and disk and a table of the parts](art/page.webp)
 
@@ -82,15 +82,15 @@ asks first. It also asks when a running server uses more memory than it would ge
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/splitter/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/splitter/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/splitter
+    blx install https://github.com/bloxent/splitter
 
 The panel's scheduler (cron) has to run, as Pterodactyl asks for anyway. The database has to be MySQL or MariaDB.
 
@@ -182,27 +182,27 @@ Nothing. The extension talks to your own nodes only, through the panel.
 
 ## Remove it
 
-    byp remove splitter
+    blx remove splitter
 
 All servers stay as they are and are servers of their own from then on. Nothing holds their sizes together any more, and suspending or deleting the
 former main server no longer touches its former parts. The tables of the extension are dropped; installing it again does not bring the families back.
 
-    byp off splitter
+    blx off splitter
 
-changes nothing either and keeps the tables, so that `byp on splitter` goes on where it was. While it is off nothing holds the sums together, and a deletion that was under way
+changes nothing either and keeps the tables, so that `blx on splitter` goes on where it was. While it is off nothing holds the sums together, and a deletion that was under way
 waits. The overview shows what no longer fits when it is on again. If the extension was switched off first, the panel cannot tell it that it is being removed, and its three
 tables (`splitter_…`) stay, without secrets in them. Switch it on again before you remove it.
 
 ## Build it yourself
 
-    byp dev
+    blx dev
 
 Tests: `php tests/shares.php` checks the arithmetic with made-up servers and needs nothing. `tests/panel.php` runs inside a test panel with a real node: rights, refusals, requests at the same moment, a node that
 fails half-way, billing requests, and then hundreds of steps by chance with a check of every sum after each. Its first lines say how. Not on a panel people use.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -216,3 +216,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
